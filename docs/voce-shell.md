@@ -155,7 +155,7 @@ logs into Voce once without the greeter (`... 'sh -s phosh'` back to Phosh).
 | Bluetooth / airplane / mobile data toggles | r10: BlueZ `Adapter1.Powered`; airplane = `nmcli radio all` + BlueZ; mobile data = the gsm connection up/down (modem stays on for calls) |
 | Flashlight | r10: `led:torch_0` + `led:switch_0` through logind |
 | Status bar | r10: signal bars from ModemManager, Wi-Fi strength from NetworkManager; r18: no time on the lock screen (it shows the time large) |
-| Widgets | r10: greeting with the user's name, music widget for any MPRIS player; no navigation service (the widget says so and opens maps) |
+| Widgets | r10: greeting with the user's name, music widget for any MPRIS player; no navigation service (the widget says so and opens maps); r20: the Multimedia app's music shows there too (MPRIS while music is loaded), tapping the widget brings the player's window to the front |
 | Real screen off (DPMS) / suspend | ❌ blanking only sets the backlight to 0; suspend does not work on this kernel anyway |
 
 ## Plan
