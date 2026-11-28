@@ -3,4 +3,10 @@
 # 2 s buffer: streams play at a fraction of real time (8 kHz: 2 s of audio
 # took 10-13 s), GStreamer's pulsesink/pulsesrc stall. Interrupt driven
 # scheduling gets 20-25 ms periods, needed for calls over VoLTE.
-SUBSYSTEM=="sound", KERNEL=="card*", ATTR{id}=="litomtpsndcard", ENV{PULSE_NO_TIMER_SCHED}="1"
+#
+# PULSE_MODARGS is merged into module-alsa-card's arguments by PulseAudio
+# 17 (the PULSE_NO_TIMER_SCHED this rule set before is not read by it: the
+# card kept tsched=yes, 0.5 s periods, and any player with a usual 100-200 ms
+# buffer got 110 ms of sound and 390 ms of silence every half second).
+# With tsched=0 the card gets the daemon's default 4 x 25 ms fragments.
+SUBSYSTEM=="sound", KERNEL=="card*", ATTR{id}=="litomtpsndcard", ENV{PULSE_MODARGS}="tsched=0"

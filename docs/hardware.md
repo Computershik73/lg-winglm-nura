@@ -69,7 +69,12 @@ crash to discover.
   userspace — patch 0005. Don't write `_sx` volume controls on an unpatched
   kernel.
 * PulseAudio timer scheduling picked 0.5 s periods on the Q6 PCMs (position
-  is reported per period): udev sets `PULSE_NO_TIMER_SCHED=1` for the card.
+  is reported per period): udev sets `PULSE_MODARGS=tsched=0` for the card
+  (device r41), so it gets the daemon's 4 x 25 ms fragments. The
+  `PULSE_NO_TIMER_SCHED=1` used before is not read by PulseAudio 17: the card
+  kept 0.5 s periods and a 2 s buffer, and a player with a usual 100-200 ms
+  buffer (GStreamer, `pacat`) got 110 ms of sound and 390 ms of silence every
+  half second; only `paplay`, with its large default buffer, played cleanly.
 
 ## Modem, SIM, data
 
