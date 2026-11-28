@@ -16,8 +16,8 @@
 # different gzip bytes: run "abuild checksum" then.)
 pkgname=voce-shell
 pkgver=0.2_git20261121
-pkgrel=23
-_commit=f63613f077a57deb379a5290204a74eceb36092a
+pkgrel=24
+_commit=c8d43737d376ed0a8b3301d8e3edc1f3a2827d0e
 pkgdesc="Voce mobile shell (Qt 6 Wayland compositor) as a session on the LG Wing swivel screen"
 url="https://github.com/VoceOS/voce-shell"
 arch="aarch64"
@@ -85,7 +85,7 @@ package() {
 }
 
 sha512sums="
-d5bdd6e89279a62b343ab1f27c304fddc04c278ec9144e24518ce0ee737d2339d5d705ac3ad9868e293fc9dc12e01db0b21d95d00f10825c67127b1fb6dc34e6  voce-shell-f63613f077a57deb379a5290204a74eceb36092a.tar.gz
+5793296eae1fddae375f9b9b9e045bbd15e7fe1902b9132ead65875449e554fc9a4c149c1883157e1eb6e337fb0afc604afd9edb99b10f9697c628c57c54fc62  voce-shell-c8d43737d376ed0a8b3301d8e3edc1f3a2827d0e.tar.gz
 9f8ca1f516a8a14f9e37bf728070f967ac7de799d5285f1b5aa6dd63ffd2bce0f3a2fd838bee0971f14a230be858912afa8a9080cd6bb1f72ce189e3fd33458e  voce-portals.conf
 4ad467e9361e83a20a584bfe15dbde74d8934ebccafdf648549b17d9999e3fc1d8d96e226da8c6c4427a804e698e80aa15d7fe23ce8db2c082a0c823c1638b42  voce-shell-session
 2f9626d88965ab6b7a73965f93498fa13addd3faf7f0c387e199415f1e62fff2e6a83f535d8ac99ad0a6705107de701a0bccfc7759e473ceef8460cdc9a3beeb  voce.desktop
