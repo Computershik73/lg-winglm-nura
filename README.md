@@ -39,6 +39,7 @@ Nura; the port uses its tooling (pmbootstrap, pmaports).
 | Calls go over 2G/3G when VoLTE is not available | ✅ |
 | Calls: dial pad on the swivel screen while it is open | ✅ (GNOME Calls fork) |
 | Brightness of both panels | ✅ |
+| Battery percentage | ✅ (`winglm-batteryd`, see [docs/hardware.md](docs/hardware.md)) |
 | Settings → Displays with the swivel closed | ✅ |
 
 ### Not working / not done yet

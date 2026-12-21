@@ -117,3 +117,26 @@ crash to discover.
   cannot read `/proc/self/fdinfo` → run it as `polkitd`.
 * Cameras (Spectra/CamX) and the fingerprint sensor (Egistec + TA) are not
   feasible outside Android.
+
+## Battery percentage
+
+The PM7250B fuel gauge ("QG", `qpnp-qg`) only measures. The driver hands
+voltage and current samples to userspace through `/dev/qg` (one batch every
+~150 s) and expects the state of charge back; on Android a closed Qualcomm
+daemon does that. Without one the percentage is worked out once at power-on
+and never moves, and the stale value is stored in the PMIC for the next boot.
+
+`winglm-batteryd` (`aports/winglm-batteryd`) does it here: it counts the charge
+and pulls the result towards the value the voltage gives, using the battery's
+own table in the kernel (`/dev/qg_battery`). Log: `/var/log/winglm-batteryd.log`.
+
+* Voltage drop under load, measured with load steps at 33 °C: 0.175 Ω at once
+  and 0.06 Ω more within about a minute; 0.14 Ω in total at 2.5 A. Constants in
+  the source; in the cold the real values are higher.
+* 100 % is where the charger stops (4.43 V, 800 mA), 0 % is 3.4 V under load.
+* The kernel shows a rise only while charging, and moves 1 % at a time.
+* `echo 1 > /sys/class/power_supply/bms/update_now` asks for a batch at once
+  (at least 12 s after the last one).
+* With a working percentage UPower's critical action works too: at 2 % it
+  switches the phone off (`GetCriticalAction` says `PowerOff`).
+* The package is not a dependency of the device package yet: install it by hand.

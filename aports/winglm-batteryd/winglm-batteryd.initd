@@ -1,0 +1,21 @@
+#!/sbin/openrc-run
+
+supervisor=supervise-daemon
+description="LG Wing: battery percentage (state of charge for the fuel gauge)"
+command=/usr/libexec/winglm-batteryd
+output_log=/var/log/winglm-batteryd.log
+error_log=/var/log/winglm-batteryd.log
+respawn_delay=5
+respawn_max=5
+
+depend() {
+	need localmount
+	before upower
+}
+
+start_pre() {
+	# one line per percent and start: keep the last boots only
+	if [ "$(stat -c %s "$output_log" 2>/dev/null || echo 0)" -gt 200000 ]; then
+		tail -n 500 "$output_log" > "$output_log.tmp" && mv "$output_log.tmp" "$output_log"
+	fi
+}

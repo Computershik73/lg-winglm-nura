@@ -1,0 +1,32 @@
+# Maintainer: Computershik73 <il.mohoff2016@yandex.ru>
+# The PM7250B fuel gauge driver of the 4.19 kernel only measures; the state of
+# charge has to come from userspace through /dev/qg (a closed Qualcomm daemon
+# on Android). Without it the battery percentage never changes after power-on.
+pkgname=winglm-batteryd
+pkgver=1
+pkgrel=1
+pkgdesc="Battery percentage for the LG Wing (state of charge for the Qualcomm QG fuel gauge)"
+url="https://github.com/Computershik73/lg-winglm-nura"
+arch="aarch64"
+license="GPL-2.0-or-later"
+depends="openrc"
+install="$pkgname.post-install $pkgname.post-upgrade"
+source="winglm-batteryd.c
+	winglm-batteryd.initd
+	"
+builddir="$srcdir"
+options="!check" # needs the hardware
+
+build() {
+	${CC:-gcc} $CPPFLAGS $CFLAGS -Wall -Wextra $LDFLAGS \
+		-o winglm-batteryd winglm-batteryd.c -lm
+}
+
+package() {
+	install -Dm755 winglm-batteryd "$pkgdir"/usr/libexec/winglm-batteryd
+	install -Dm755 winglm-batteryd.initd "$pkgdir"/etc/init.d/winglm-batteryd
+}
+sha512sums="
+d61dc1f23d107b0a2f85c59d51891c6a970ace18e10825ddceeeb7d7a3139e9c8a0602d47b03dcadf09657ea1309e7c989d578c97cb1a7eb40e82b40b21eae51  winglm-batteryd.c
+8f258a2ea6a956e7db9eaaf6d58d40e6ef7b382dfba7767cc4525648613af44ad57f2b13700c81dec2fbd71d86e911024c57f68409e226a7b2a1d210be3ccfa5  winglm-batteryd.initd
+"

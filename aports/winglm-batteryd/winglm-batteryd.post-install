@@ -1,0 +1,4 @@
+#!/bin/sh
+rc-update add winglm-batteryd default >/dev/null 2>&1 || true
+rc-service winglm-batteryd start >/dev/null 2>&1 || true
+exit 0
