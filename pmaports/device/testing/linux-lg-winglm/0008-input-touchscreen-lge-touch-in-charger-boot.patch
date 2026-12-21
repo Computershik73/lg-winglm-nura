@@ -1,0 +1,46 @@
+From: winglm port
+Subject: [PATCH] input: touchscreen: lge: keep touch on when started by the charger
+
+Plugging a cable into a switched off phone makes LG's bootloader pass
+androidboot.mode=charger. Android then shows only the charging animation,
+and both touch drivers do not register their input devices. postmarketOS
+boots the full system in this mode, so it was left without any touchscreen
+until the next reboot.
+
+Treat this mode as a normal boot in the two touch drivers. The rest of the
+kernel still sees the charger mode.
+---
+--- a/drivers/input/touchscreen/lge/touch_hwif.c
++++ b/drivers/input/touchscreen/lge/touch_hwif.c
+@@ -377,10 +377,10 @@
+ 		return ret;
+ 	}
+ 
+-	if (lge_get_boot_mode() == LGE_BOOT_MODE_CHARGERLOGO) {
+-		ret = TOUCH_CHARGER_MODE;
+-		return ret;
+-	}
++	/* LGE_BOOT_MODE_CHARGERLOGO (started by plugging in the charger) is
++	 * a normal boot here: the full system runs, not only the charger
++	 * screen, and it needs touch.
++	 */
+ 
+ 	factory_boot = lge_get_factory_boot();
+ 
+--- a/drivers/input/touchscreen/lge_sub/touch_sub_hwif.c
++++ b/drivers/input/touchscreen/lge_sub/touch_sub_hwif.c
+@@ -377,10 +377,10 @@
+ 		return ret;
+ 	}
+ 
+-	if (lge_get_boot_mode() == LGE_BOOT_MODE_CHARGERLOGO) {
+-		ret = TOUCH_CHARGER_MODE;
+-		return ret;
+-	}
++	/* LGE_BOOT_MODE_CHARGERLOGO (started by plugging in the charger) is
++	 * a normal boot here: the full system runs, not only the charger
++	 * screen, and it needs touch.
++	 */
+ 
+ 	factory_boot = lge_get_factory_boot();
+ 

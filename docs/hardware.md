@@ -40,6 +40,11 @@ crash to discover.
   hall GPIOs 138/139. `gpio-keys` reports it only as **SW_LID** — UPower must
   ignore the lid (`IgnoreLid=true`), otherwise GNOME Settings treats both
   built-in screens as unusable.
+* Plugging a cable into a switched off phone starts it with
+  `androidboot.mode=charger`. LG's touch drivers then register no input
+  devices (`boot_mode = 6` in the kernel log); kernel patch 0008 (r9) makes
+  them ignore this mode. `poweroff` with the cable attached has the same
+  effect: the phone starts again in charger mode.
 * The swivel touchscreen (SW42000) only enables its IRQ in the open
   position; kernel patch 0002 adds `gpio_keys.swivel_force=2`.
 * "T" position: DSI-1 transform 90, DSI-2 centred below it, scale 3 →
